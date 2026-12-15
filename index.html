@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaptan: Kara Vardiya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1422">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="grade"></div>
+<div id="sleepVeil"></div>
+<div id="fade"></div>
+
+<!-- loading -->
+<div id="loading">
+  <div class="logo"><small>KAPTAN</small><b>KARA VARDİYA</b></div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div id="loadTxt">Gemi hazırlanıyor…</div>
+  <pre id="err"></pre>
+</div>
+
+<!-- title -->
+<div id="title" class="hidden">
+  <div class="tCard">
+    <div class="logo big"><small>KAPTAN</small><b>KARA VARDİYA</b></div>
+    <div class="tSub">M/V ÇİLE · İstanbul → Avrupa · 60 gün</div>
+    <div class="tBtns">
+      <button id="bContinue" class="pri hidden">DEVAM ET</button>
+      <button id="bNew" class="pri">YENİ SEFER</button>
+      <button id="bSettings">AYARLAR</button>
+    </div>
+    <div class="tFoot">48 saatte 2 saat uyudun. Gemi Avrupa'ya gidiyor. Sen de gidiyorsun. Maalesef.</div>
+  </div>
+</div>
+
+<!-- hud -->
+<div id="hud" class="hidden">
+  <div id="topL">
+    <div id="dayBox"><b id="hDay">GÜN 1</b><span id="hClock">06:00</span></div>
+    <div id="hRegion">Ambarlı</div>
+    <div class="bars">
+      <div class="bar3"><label>CAN</label><div><i id="bHp"></i></div></div>
+      <div class="bar3"><label>DERMAN</label><div><i id="bSt"></i></div></div>
+      <div class="bar3"><label>MORAL</label><div><i id="bMo"></i></div></div>
+      <div class="bar3 sleep"><label>UYKU</label><div><i id="bSl"></i></div></div>
+    </div>
+  </div>
+  <div id="topR">
+    <button id="bMap" class="ico" title="Rota">🧭</button>
+    <button id="bPause" class="ico" title="Duraklat">❚❚</button>
+    <div id="hMoney">€0</div>
+  </div>
+  <div id="task"><b id="taskT">Kalk</b><span id="taskD"></span><em id="taskL"></em></div>
+  <div id="radio"></div>
+  <div id="prompt"></div>
+  <div id="bubbles"></div>
+  <div id="gains"></div>
+  <div id="joy"><div id="joyK"></div></div>
+  <button id="bAct" class="hidden">E</button>
+  <button id="bRun">KOŞ</button>
+</div>
+
+<!-- minigame overlay -->
+<div id="mg" class="hidden">
+  <div id="mgCard">
+    <div id="mgHead"><b id="mgTitle"></b><span id="mgTime"></span></div>
+    <div id="mgHelp"></div>
+    <div id="mgProg"><i></i></div>
+    <div id="mgWrap"><canvas id="mgCanvas"></canvas><div id="mgBubble"></div></div>
+    <div id="mgPad"></div>
+  </div>
+</div>
+
+<!-- dialog -->
+<div id="dlg" class="hidden">
+  <div id="dlgBox">
+    <div id="dlgWho"></div>
+    <div id="dlgText"></div>
+    <div id="dlgOpts"></div>
+  </div>
+</div>
+
+<!-- event banner -->
+<div id="banner" class="hidden"><small id="banSub"></small><b id="banTitle"></b></div>
+
+<!-- generic panel (day end, map, pause, settings, choices) -->
+<div id="panel" class="hidden"><div id="panelCard"><h2 id="pTitle"></h2><div id="pBody"></div><div id="pBtns"></div></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
